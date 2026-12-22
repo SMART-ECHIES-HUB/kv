@@ -14,11 +14,11 @@ namespace kv.Services
             //var clientId = configuration["KeyVault:ClientId"];
             //var clientSecret = configuration["KeyVault:ClientSecret"];
 
-            var credential = new ClientSecretCredential(
+           /* var credential = new ClientSecretCredential(
                                 tenantId,
                                 clientId,
                                 clientSecret
-                            );
+                            );*/
 
             _client = new SecretClient(
                 new Uri(keyVaultUrl!),
