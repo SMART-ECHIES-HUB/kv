@@ -14,6 +14,12 @@ namespace kv.Controllers
             _keyVault = keyVault;
         }
 
+        [HttpGet]
+        public async Task<IActionResult> Get()
+        {
+            return Ok("App Running!");
+        }
+
         [HttpGet("{name}")]
         public async Task<IActionResult> GetSecret(string name)
         {

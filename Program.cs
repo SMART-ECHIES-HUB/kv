@@ -1,4 +1,4 @@
-
+using Microsoft.OpenTelemetry;
 using kv.Services;
 
 namespace kv
@@ -8,6 +8,14 @@ namespace kv
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.UseMicrosoftOpenTelemetry(options =>
+            {
+                options.Exporters = ExportTarget.AzureMonitor;
+
+                options.AzureMonitor.ConnectionString =
+                    builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"];
+            });
 
             // Add services to the container.
 
