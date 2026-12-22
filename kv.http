@@ -1,0 +1,6 @@
+@kv_HostAddress = http://localhost:5124
+
+GET {{kv_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
