@@ -22,7 +22,7 @@ namespace kv.Services
 
             _client = new SecretClient(
                 new Uri(keyVaultUrl!),
-                new DefaultAzureCredential()
+                new ManagedIdentityCredential()
             );
         }
 
